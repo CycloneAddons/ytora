@@ -1,5 +1,5 @@
 {
-  "name": "ytora",
+  "name": "ytora-dl",
   "version": "1.0.0",
   "description": "Standalone YouTube and YouTube Music downloader with Innertube extraction, cipher resolution, PoToken generation, SABR/HLS streaming, and automatic ffmpeg-static muxing",
   "type": "module",

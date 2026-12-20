@@ -1,6 +1,6 @@
 # Ytora
 
-A fast, standalone YouTube & YouTube Music downloader and Innertube extraction library written in strict TypeScript for Node.js, usable both programmatically via ESM/TypeScript `import` and as a global CLI (`npm i -g ytora`).
+A fast, standalone YouTube & YouTube Music downloader and Innertube extraction library written in strict TypeScript for Node.js, usable both programmatically via ESM/TypeScript `import` and as a global CLI (`npm i -g ytora-dl`).
 
 ## Features
 
@@ -22,7 +22,7 @@ A fast, standalone YouTube & YouTube Music downloader and Innertube extraction l
 ### Global CLI
 
 ```bash
-npm install -g ytora
+npm install -g ytora-dl
 ```
 
 Or on Termux (Android):
@@ -42,15 +42,15 @@ ytora "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 ### Library / Project Dependency
 
 ```bash
-npm install ytora
+npm i ytora-dl
 ```
 
 ## Programmatic Usage (ESM & TypeScript)
 
-Ytora ships compiled ESM JavaScript along with full `.d.ts` type declarations and source maps. Subpath exports are provided for `"ytora"`, `"ytora/clients"`, and `"ytora/types"`.
+Ytora ships compiled ESM JavaScript along with full `.d.ts` type declarations and source maps. Subpath exports are provided for `"ytora-dl"`, `"ytora-dl/clients"`, and `"ytora-dl/types"`.
 
 ```ts
-import { Ytora, detectFfmpegBinary } from 'ytora'
+import { Ytora, detectFfmpegBinary } from 'ytora-dl'
 
 const downloader = new Ytora({
   hl: 'en',
@@ -90,9 +90,9 @@ try {
 You can also import `YouTubeDownloader` or `YtoraDownloader` (aliases of the same class), `buildTrackFromId`, search/resolve helpers, and Innertube client classes:
 
 ```ts
-import { YouTubeDownloader, buildTrackFromId } from 'ytora'
-import { AndroidVR, Web } from 'ytora/clients'
-import type { DownloadOptions, FormatInventoryResult } from 'ytora/types'
+import { YouTubeDownloader, buildTrackFromId } from 'ytora-dl'
+import { AndroidVR, Web } from 'ytora-dl/clients'
+import type { DownloadOptions, FormatInventoryResult } from 'ytora-dl/types'
 
 const yt = new YouTubeDownloader()
 try {
