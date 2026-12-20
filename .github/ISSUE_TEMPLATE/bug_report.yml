@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug, crash, or YouTube download failure
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Ytora**! Please include the details below so we can reproduce the issue quickly.
+
+  - type: input
+    id: ytora-version
+    attributes:
+      label: Ytora version
+      placeholder: "e.g. 1.0.0 (from `ytora --version`)"
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: "e.g. v22.22.1 (from `node -v`)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / Environment
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Android (Termux)
+        - Docker / CI
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or code snippet
+      description: Share the exact CLI command or minimal TypeScript/JS code that triggers the issue.
+      placeholder: 'ytora "https://www.youtube.com/watch?v=..." -q 1080p -v'
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output / logs
+      description: Paste the terminal output (running with `-v` or `--debug-logs` helps a lot).
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What did you expect to happen?

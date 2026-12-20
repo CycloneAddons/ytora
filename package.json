@@ -25,19 +25,36 @@
   "files": [
     "bin",
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "ytora",
+    "ytora-dl",
     "youtube",
+    "youtube-dl",
+    "yt-dlp",
     "youtube-downloader",
     "youtube-music",
+    "video-downloader",
+    "audio-downloader",
+    "downloader",
     "innertube",
     "sabr",
     "hls",
+    "potoken",
     "ffmpeg",
-    "ffmpeg-static"
+    "ffmpeg-static",
+    "mp4",
+    "mp3",
+    "cli",
+    "typescript",
+    "esm",
+    "nodejs",
+    "termux"
   ],
+  "author": "CycloneAddons",
+  "license": "MIT",
   "engines": {
     "node": ">=22.22.1"
   },

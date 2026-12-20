@@ -1,6 +1,16 @@
 # Ytora
 
+[![npm version](https://img.shields.io/npm/v/ytora-dl.svg?logo=npm)](https://www.npmjs.com/package/ytora-dl)
+[![npm downloads](https://img.shields.io/npm/dm/ytora-dl.svg?logo=npm)](https://www.npmjs.com/package/ytora-dl)
+[![Node.js](https://img.shields.io/node/v/ytora-dl.svg?logo=node.js)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/github/license/CycloneAddons/ytora.svg)](./LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/CycloneAddons/ytora.svg?logo=github)](https://github.com/CycloneAddons/ytora/stargazers)
+[![CI](https://github.com/CycloneAddons/ytora/actions/workflows/ci.yml/badge.svg)](https://github.com/CycloneAddons/ytora/actions/workflows/ci.yml)
+[![Publish to npm](https://github.com/CycloneAddons/ytora/actions/workflows/publish-npm.yml/badge.svg)](https://github.com/CycloneAddons/ytora/actions/workflows/publish-npm.yml)
+
 A fast, standalone YouTube & YouTube Music downloader and Innertube extraction library written in strict TypeScript for Node.js, usable both programmatically via ESM/TypeScript `import` and as a global CLI (`npm i -g ytora-dl`).
+
+![Ytora CLI Demo](https://raw.githubusercontent.com/CycloneAddons/ytora/main/assets/demo.gif)
 
 ## Features
 
@@ -12,6 +22,24 @@ A fast, standalone YouTube & YouTube Music downloader and Innertube extraction l
 - **PoToken & BotGuard**: Built-in sandboxed DOM shim and BotGuard execution for content and session PoToken generation.
 - **Cipher Resolution & OAuth**: Player `base.js` caching, remote cipher decryption support, and interactive YouTube TV device-code OAuth (`--oauth-login`).
 - **Automatic FFmpeg Fallback**: Uses `FFMPEG_PATH` or system `ffmpeg` when installed, and automatically falls back to the bundled [`ffmpeg-static`](https://www.npmjs.com/package/ffmpeg-static) npm binary if system `ffmpeg` is not found.
+
+## Why Ytora?
+
+| Feature | **Ytora (`ytora-dl`)** | **`ytdl-core`** | **`yt-dlp`** |
+| :--- | :---: | :---: | :---: |
+| Runtime | **Pure Node.js / ESM** | Node.js | Python binary |
+| Native TypeScript types | ✅ Strict `.d.ts` + subpath exports | ⚠️ Partial / community | ❌ CLI / Python only |
+| No Python required | ✅ | ✅ | ❌ |
+| Innertube client rotation | ✅ **13 built-in clients** | ⚠️ Limited | ✅ |
+| SABR (UMP/Protobuf) streaming | ✅ Built-in | ❌ | ✅ |
+| PoToken / BotGuard generation | ✅ Built-in DOM shim | ❌ | ⚠️ External plugins |
+| HLS + dynamic HTTP Range | ✅ Built-in | ⚠️ Basic | ✅ |
+| FFmpeg fallback | ✅ Auto `ffmpeg-static` | ❌ Manual | ❌ Manual |
+| Interactive OAuth (`--oauth-login`) | ✅ Built-in | ❌ | ✅ |
+| CLI + Library in one package | ✅ | ⚠️ Library-first | ⚠️ CLI-first |
+| Android / Termux support | ✅ | ⚠️ Limited | ✅ |
+
+> **TL;DR:** Use **ytora-dl** when you want a modern, zero-Python, TypeScript-native Node.js downloader that handles SABR, PoToken, multi-client rotation, and automatic FFmpeg muxing out of the box.
 
 ## Requirements
 
@@ -201,3 +229,25 @@ src/
 npm run type-check
 npm run build
 ```
+
+## FAQ
+
+**Does Ytora need system FFmpeg installed?**
+No. On Linux, macOS, and Windows, Ytora automatically falls back to the optional `ffmpeg-static` binary if system `ffmpeg` isn't found. If neither is available, `video` mode gracefully falls back to `--progressive`.
+
+**Does it work on Android / Termux?**
+Yes. Install `nodejs-lts`, `git`, and `ffmpeg` via `pkg`, then install Ytora globally (`npm install -g ytora-dl` or from GitHub).
+
+**Why Node.js `>= 22.22.1`?**
+Ytora uses modern native Node.js APIs (HTTP/2, `node:util` `parseArgs`, strict ESM) with zero unnecessary runtime bloat.
+
+**Can I use it as both a CLI and a library?**
+Yes. Install globally for the `ytora` CLI (`npm i -g ytora-dl`), or install locally (`npm i ytora-dl`) and import `Ytora`, `YouTubeDownloader`, clients, and types in TypeScript/ESM.
+
+## Disclaimer
+
+Ytora is provided for educational and personal use with content you have permission to download. Please respect copyright laws and YouTube's Terms of Service.
+
+## License
+
+[MIT](./LICENSE) © CycloneAddons
