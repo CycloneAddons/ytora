@@ -41,6 +41,14 @@
   "engines": {
     "node": ">=22.22.1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CycloneAddons/ytora.git"
+  },
+  "homepage": "https://github.com/CycloneAddons/ytora#readme",
+  "bugs": {
+    "url": "https://github.com/CycloneAddons/ytora/issues"
+  },
   "scripts": {
     "start": "node --dns-result-order=ipv4first bin/ytora.js",
     "download": "node --dns-result-order=ipv4first bin/ytora.js",
