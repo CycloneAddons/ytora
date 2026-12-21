@@ -8,9 +8,23 @@
 [![CI](https://github.com/CycloneAddons/ytora/actions/workflows/ci.yml/badge.svg)](https://github.com/CycloneAddons/ytora/actions/workflows/ci.yml)
 [![Publish to npm](https://github.com/CycloneAddons/ytora/actions/workflows/publish-npm.yml/badge.svg)](https://github.com/CycloneAddons/ytora/actions/workflows/publish-npm.yml)
 
-A fast, standalone YouTube & YouTube Music downloader and Innertube extraction library written in strict TypeScript for Node.js, usable both programmatically via ESM/TypeScript `import` and as a global CLI (`npm i -g ytora-dl`).
+**Zero-Python, zero runtime dependency** YouTube & YouTube Music downloader written in strict TypeScript for Node.js — with built-in **SABR (UMP/Protobuf)** streaming, a sandboxed **PoToken/BotGuard** DOM shim, **13 Innertube clients**, and automatic `ffmpeg-static` muxing.
+
+> Published on npm as **`ytora-dl`** · CLI command: **`ytora`** · Works both as a standalone CLI and as a typed ESM/TypeScript library.
 
 ![Ytora CLI Demo](https://raw.githubusercontent.com/CycloneAddons/ytora/main/assets/demo.gif)
+
+## Try It Instantly (No Install)
+
+```bash
+npx ytora-dl "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+```
+
+Or probe available formats without downloading:
+
+```bash
+npx ytora-dl jNQXAC9IVRw --list-formats
+```
 
 ## Features
 
@@ -43,7 +57,7 @@ A fast, standalone YouTube & YouTube Music downloader and Innertube extraction l
 
 ## Requirements
 
-- **Node.js `>= 22.22.1`**
+- **Node.js `>= 22.0.0`**
 
 ## Installation
 
@@ -238,7 +252,7 @@ No. On Linux, macOS, and Windows, Ytora automatically falls back to the optional
 **Does it work on Android / Termux?**
 Yes. Install `nodejs-lts`, `git`, and `ffmpeg` via `pkg`, then install Ytora globally (`npm install -g ytora-dl` or from GitHub).
 
-**Why Node.js `>= 22.22.1`?**
+**Why Node.js `>= 22.0.0`?**
 Ytora uses modern native Node.js APIs (HTTP/2, `node:util` `parseArgs`, strict ESM) with zero unnecessary runtime bloat.
 
 **Can I use it as both a CLI and a library?**

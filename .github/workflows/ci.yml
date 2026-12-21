@@ -29,3 +29,6 @@ jobs:
 
       - name: Build package
         run: npm run build
+
+      - name: Run unit tests
+        run: npm test
